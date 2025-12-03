@@ -1,22 +1,28 @@
-package trabajo1;
+package src.trabajo1;
 
 import java.util.Arrays;
 
 public class Funciones {
 
 	public static void main(String[] args) {
-		// TODO Auto-generated method stub
+		
 		final	int filas=10;
 		final	int columnas=10;
-		char tablero[][]=crear_tablero(filas, columnas);
-		 int lanchas=1; //L
-		 int buques=3; 	//B
-		 int acorazados=4;	//Z
-		 int portaaviones=5;//P
 
+		char tablero[][]=crear_tablero(filas, columnas);
+		int coordenada[]=coordenada_aleatoria(tablero);
+/*		 int tamañolancha=1; //L
+		 int tamañobuque=3; 	//B
+		 int tamañoacorazado=4;	//Z
+		 int tamañoportaavione=5;//P
+*/
+		
 		muestra_tablero_completo(tablero);
 		
-		System.out.println(Arrays.toString(coordenada_aleatoria(tablero)));
+		inserta_acorazado(tablero, null);
+		
+		muestra_tablero_completo(tablero);
+		
 		
 	}
 	public static char[][] crear_tablero(int filas, int columnas){
@@ -66,20 +72,29 @@ public class Funciones {
 		
 		return coordenada;
 	}
-	public static boolean direccion_barcos() {
-		 
-		return (int) (0 + Math.random() * (1 - 0 + 1))==0;
 
+	public static void inserta_acorazado(char[][] tablero, int[] coordenada) {
+		if (comprueba_inserta_acorazado(tablero,coordenada)){
+				for(int i=0;i<4;i++) {
+					tablero [coordenada[1]][coordenada[1+i]]='Z';
+				}	
+		}
+
+		
+		
 	}
+	
+	
 	public static boolean comprueba_inserta_acorazado(char[][] tablero, int[] coordenada) {
 		
-		if (tablero[coordenada[0]][coordenada[1]]=='_') {
-			if (direccion_barcos()) {
-				
+		boolean cabe=true;
+		for (int i=0; i<4; i++) {
+			if(tablero[coordenada[0]][coordenada[1]+i]!='_') {
+				cabe=false;
 			}
 		}
-				
-		return	;
+		
+		return	cabe;
 			
 		
 		
@@ -92,5 +107,5 @@ public class Funciones {
 	}
 	
 	
-	
+
 
